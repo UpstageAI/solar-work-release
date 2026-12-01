@@ -4,9 +4,15 @@
 
 ```
 docs/guides/
-  it_security_install.html   IT 담당자용 보안·설치 안내
-  troubleshooting.html       문제 해결 가이드
+  it_security_install.html      IT 담당자용 보안·설치 안내
+  it_security_install_en.html   〃 영어
+  it_security_install_ja.html   〃 일본어
+  troubleshooting.html          문제 해결 가이드
+  troubleshooting_en.html       〃 영어
+  troubleshooting_ja.html       〃 일본어
 ```
+
+영어·일본어 페이지는 `_en`, `_ja`를 붙이고, 같은 언어 페이지끼리 링크합니다.
 
 URL: `https://upstageai.github.io/solar-work-release/guides/<이름>.html`
 

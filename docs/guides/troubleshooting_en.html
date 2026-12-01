@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting Guide | Solar Works</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--text:#1c1815;--muted:#5d6170;--line:#e4e6ec;--soft:#f6f7fa;--link:#3b5bdb}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--text:#ececf1;--muted:#a3a6b4;--line:#2e2f36;--soft:#1f2026;--link:#91a7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.75;word-break:normal;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:24px;line-height:1.4;margin:0 0 6px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+h2{font-size:16px;margin:32px 0 8px}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:22px}
+li{margin:2px 0}
+a{color:var(--link)}
+.table{overflow-x:auto;margin:0 0 12px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+.note{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Troubleshooting Guide</h1>
+<p class="meta">Check these first if you get stuck while using Solar Works.</p>
+
+<h2>I can't install the app</h2>
+<ul>
+<li><strong>macOS</strong>: Move the app to the Applications folder, then open it. You need a Mac with Apple silicon (M1 or later) and macOS 13 or later.</li>
+<li><strong>Windows</strong>: If your browser blocks the download, check that the publisher is Upstage Co., Ltd. and keep the file. An all-users install requires admin rights.</li>
+<li>If your work computer blocks the install, send the <a href="it_security_install_en.html">security and installation guide</a> to your IT team.</li>
+</ul>
+
+<h2>I can't sign in or connect</h2>
+<ol>
+<li>On the sign-in screen, click <strong>Check your network</strong>. It shows where the connection is blocked.</li>
+<li>Try connecting through your phone's hotspot. If it works there, your company or organization network may be blocking it.</li>
+<li>Make sure your computer's date and time are set automatically.</li>
+<li>Copy the diagnostic results and send them to your network administrator.</li>
+</ol>
+<p class="note">Don't turn off company security software or a VPN on your own. Ask your administrator first.</p>
+
+<h2>Commands don't run on Windows</h2>
+<p>Install Git for Windows, then quit the app completely and open it again. If the mini assistant stays open after you close the window, right-click it and quit.</p>
+
+<h2>The app won't update</h2>
+<p>If macOS says the app is in a read-only location, download the latest version and replace the app in your Applications folder.</p>
+
+<h2>I've used up my free usage</h2>
+<p>In the app settings, you can see how much usage is left today and this week, and when it refills. You can also connect your own Upstage API key to keep going.</p>
+
+<h2>A scheduled task didn't run</h2>
+<p>Scheduled tasks run only while the app is open. Check that the app was running.</p>
+
+<h2>Still not working?</h2>
+<p>Let us know with the <strong>Feedback</strong> button in the app or through <a href="https://support.upstage.ai/">customer support</a>. Please include:</p>
+<ul>
+<li>App version and OS version</li>
+<li>What you were trying to do and the message on the screen</li>
+<li>Network diagnostic results</li>
+</ul>
+<footer>Upstage Co., Ltd.</footer>
+</main>
+</body></html>

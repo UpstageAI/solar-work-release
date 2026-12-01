@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ・インストール案内（IT 担当者向け） | Solar Works</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--text:#1c1815;--muted:#5d6170;--line:#e4e6ec;--soft:#f6f7fa;--link:#3b5bdb}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--text:#ececf1;--muted:#a3a6b4;--line:#2e2f36;--soft:#1f2026;--link:#91a7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.75;word-break:normal;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:24px;line-height:1.4;margin:0 0 6px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+h2{font-size:16px;margin:32px 0 8px}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:22px}
+li{margin:2px 0}
+a{color:var(--link)}
+.table{overflow-x:auto;margin:0 0 12px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+.note{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Solar Works セキュリティ・インストール案内（IT 担当者向け）</h1>
+<p class="meta">Solar Works は、利用者のパソコンにインストールする業務用 AI アプリです。利用者が選んだフォルダーのファイルを読み書きし、回答の作成に必要な内容を AI モデルに送信します。</p>
+
+<h2>1. インストール情報</h2>
+<div class="table"><table>
+<thead><tr><th>項目</th><th>macOS</th><th>Windows</th></tr></thead>
+<tbody>
+<tr><th>対応環境</th><td>macOS 13 以降、Apple シリコン（M1 以降）</td><td>Windows 10・11 x64</td></tr>
+<tr><th>発行元の署名</th><td>Upstage Co., Ltd.（Developer ID、チーム ID GK676ZJWKS）、Apple 公証済み</td><td>Upstage Co., Ltd.（DigiCert）</td></tr>
+<tr><th>アプリ識別子</th><td>ai.upstage.solar-work</td><td>—</td></tr>
+<tr><th>インストール先</th><td>アプリケーション</td><td>すべてのユーザー（既定）または現在のユーザーのみ</td></tr>
+<tr><th>管理者権限</th><td>—</td><td>「すべてのユーザー」へのインストールでは必要</td></tr>
+<tr><th>事前に必要なもの</th><td>なし</td><td>Git for Windows（アプリがコマンドを実行するときに使用）</td></tr>
+<tr><th>アップデート</th><td>アプリが新しいバージョンを確認します</td><td>アプリが新しいバージョンを確認します</td></tr>
+</tbody>
+</table></div>
+
+<h2>2. ネットワーク</h2>
+<p>許可していただく通信（HTTPS、443 番ポート）：</p>
+<div class="table"><table>
+<thead><tr><th>アドレス</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>api.upstage.ai</td><td>AI モデルの呼び出し</td></tr>
+<tr><td>app.solarwork.dev</td><td>ログイン・サービス</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>上記のアドレスを HTTPS 検査（SSL 復号）の除外対象に登録し、<strong>Authorization ヘッダー</strong>を許可してください。</li>
+<li>アプリはパソコンに設定された<strong>プロキシを使わずに直接接続</strong>します。プロキシ経由でのみインターネットを許可している場合は、直接接続の例外設定が必要です。</li>
+<li>組織の証明書で HTTPS を検査している場合は、例外登録の代わりにその証明書をパソコンにインストールする方法もあります。</li>
+<li>メール・カレンダー・ドライブ・チャットは、利用者が接続した場合にのみそのサービスに接続します。Web 閲覧機能は、利用者が依頼したサイトに接続します。</li>
+</ul>
+
+<h2>3. 権限と承認</h2>
+<ul>
+<li>作業フォルダーの外への保存や、ログイン情報を扱う操作は、承認を待ってから実行します。承認の方法は利用者が変更できます。</li>
+<li>macOS では、画面収録や他のアプリの操作などの権限をシステムのダイアログで求められることがあります。</li>
+<li>予約タスクは、アプリが起動している間のみ実行されます。</li>
+</ul>
+
+<h2>4. データ</h2>
+<ul>
+<li>利用者のファイルはパソコンに保存されたままで、作業に必要な内容が AI モデルに送信されます。</li>
+<li>「<strong>使用データを送信</strong>」は設定でオフにできます。アプリの説明によると、送信するのは機能の使い方のみで、チャットの内容・ファイルのパス・メールアドレスは含みません。</li>
+<li>フィードバックを送信する際、利用者が選択した場合はチャット全体も送信されます。</li>
+</ul>
+
+<h2>5. お問い合わせ</h2>
+<p><a href="mailto:solar-works@upstage.ai">solar-works@upstage.ai</a></p>
+<footer>Upstage Co., Ltd.</footer>
+</main>
+</body></html>
