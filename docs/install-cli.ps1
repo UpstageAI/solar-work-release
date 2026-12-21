@@ -66,6 +66,9 @@ function Install-SolarCli {
     Write-Host "Downloading $repo v$version ($platform)"
     gh release download "v$version" -R $repo -p $assets[0] -p $assets[1] -p SHA256SUMS -D $tmp
     if ($LASTEXITCODE -ne 0) { throw "Could not download v$version assets (no $platform CLI in that release?)" }
+    # System32 bsdtar: a GNU tar from Git/MSYS earlier in PATH reads `C:\...` as a remote host.
+    $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+    if (-not (Test-Path $tar)) { $tar = 'tar' }
     $sums = Get-Content (Join-Path $tmp 'SHA256SUMS')
     foreach ($asset in $assets) {
       $file = Join-Path $tmp $asset
@@ -75,7 +78,7 @@ function Install-SolarCli {
       $expected = ($line -split '\s+')[0]
       $got = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLower()
       if ($got -ne $expected) { throw "Checksum mismatch for ${asset}: expected $expected, got $got" }
-      tar -xzf $file -C $tmp
+      & $tar -xzf $file -C $tmp
       if ($LASTEXITCODE -ne 0) { throw "Could not extract $asset" }
     }
 

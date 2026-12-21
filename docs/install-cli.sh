@@ -41,7 +41,7 @@ main() {
   case "$(uname -s)" in
     Darwin) os="mac" ;;
     Linux) os="linux" ;;
-    *) die "macOS·Linux 전용 스크립트다(Windows는 데스크탑 앱을 설치한다)" ;;
+    *) die "macOS·Linux 전용 스크립트다 — Windows는 PowerShell에서: irm https://release.solarwork.dev/install-cli.ps1 | iex" ;;
   esac
   case "$(uname -m)" in
     arm64 | aarch64) platform="$os-arm64" ;;
